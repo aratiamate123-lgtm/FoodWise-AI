@@ -1,0 +1,1 @@
+Application logic is in the root app.py, database.py and predictor.py for the starter MVP. This folder can hold additional modules as the project grows.

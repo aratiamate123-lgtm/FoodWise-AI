@@ -1,0 +1,1 @@
+The Flask MVP templates and static assets are currently in the root templates/ and static/ folders for easy Flask discovery.

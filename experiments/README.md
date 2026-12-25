@@ -1,0 +1,1 @@
+Use this folder for optional experiments and model comparisons. Keep final reusable code in the project root or backend modules.

@@ -1,0 +1,1 @@
+Trained model artifacts can be saved here in a later version.

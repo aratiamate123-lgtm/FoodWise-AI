@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Demand Prediction | FoodWise AI{% endblock %}
+{% block content %}
+<h1>Food Demand Prediction</h1>
+<p class="text-muted">Enter recent sales signals to estimate demand using the included demonstration model.</p>
+<form method="post" class="panel row g-3">
+  <div class="col-md-6"><label class="form-label">Food name</label><input class="form-control" name="food_name" value="Rice Bowl" required></div>
+  <div class="col-md-6"><label class="form-label">Weekday (Monday=0 … Sunday=6)</label><input class="form-control" type="number" min="0" max="6" name="weekday" value="4" required></div>
+  <div class="col-md-6"><label class="form-label">Previous day sales</label><input class="form-control" type="number" min="0" step="0.1" name="previous_sales" value="50" required></div>
+  <div class="col-md-6"><label class="form-label">7-day average sales</label><input class="form-control" type="number" min="0" step="0.1" name="average_sales" value="46" required></div>
+  <div class="col-12"><button class="btn btn-success">Predict demand</button></div>
+</form>
+{% if error %}<div class="alert alert-danger mt-3">{{ error }}</div>{% endif %}
+{% if result %}
+<div class="row g-3 mt-2">
+  <div class="col-md-4"><div class="stat"><small>Predicted demand</small><h2>{{ result.demand }}</h2><span>portions</span></div></div>
+  <div class="col-md-4"><div class="stat"><small>Suggested preparation</small><h2>{{ result.recommended }}</h2><span>portions (5% buffer)</span></div></div>
+  <div class="col-md-4"><div class="stat"><small>Potential surplus estimate</small><h2>{{ result.potential_surplus }}</h2><span>portions</span></div></div>
+</div>
+<p class="alert alert-warning mt-3">This is a learning estimate based on synthetic sample data. Potential surplus is not actual food waste.</p>
+{% endif %}
+{% endblock %}

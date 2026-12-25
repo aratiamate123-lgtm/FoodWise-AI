@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Daily Records | FoodWise AI{% endblock %}
+{% block content %}
+<h1>Daily Food Records</h1>
+<p class="text-muted">Enter actual prepared and sold quantities. Leftover is calculated as prepared minus sold.</p>
+<form method="post" class="panel row g-3">
+  <div class="col-md-4"><label class="form-label">Food name</label><input class="form-control" name="food_name" placeholder="e.g. Rice Bowl" required></div>
+  <div class="col-md-3"><label class="form-label">Date</label><input class="form-control" type="date" name="record_date" value="{{ today }}" required></div>
+  <div class="col-md-2"><label class="form-label">Prepared</label><input class="form-control" type="number" min="0" name="prepared_qty" required></div>
+  <div class="col-md-2"><label class="form-label">Sold</label><input class="form-control" type="number" min="0" name="sold_qty" required></div>
+  <div class="col-md-1 d-flex align-items-end"><button class="btn btn-success">Save</button></div>
+</form>
+<h3 class="mt-4">Saved records</h3>
+<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Date</th><th>Food</th><th>Prepared</th><th>Sold</th><th>Leftover</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.record_date }}</td><td>{{ r.name }}</td><td>{{ r.prepared_qty }}</td><td>{{ r.sold_qty }}</td><td>{{ r.leftover_qty }}</td></tr>{% else %}<tr><td colspan="5">No records available.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

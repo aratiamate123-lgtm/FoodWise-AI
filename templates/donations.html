@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Food Redistribution | FoodWise AI{% endblock %}
+{% block content %}
+<h1>Surplus Food Redistribution</h1>
+<p class="text-muted">Demo workflow for listing surplus food and recording an NGO collection request.</p>
+<div class="alert alert-warning">Only list food that has been assessed as safe and suitable for donation. Follow applicable food-safety and time/temperature rules. This app does not certify food safety.</div>
+<form method="post" class="panel row g-3">
+  <div class="col-md-3"><label class="form-label">Food name</label><input class="form-control" name="food_name" required></div>
+  <div class="col-md-2"><label class="form-label">Quantity (portions)</label><input class="form-control" type="number" min="1" name="quantity" required></div>
+  <div class="col-md-3"><label class="form-label">Collection deadline</label><input class="form-control" type="datetime-local" name="deadline" required></div>
+  <div class="col-md-3"><label class="form-label">Donor / restaurant</label><input class="form-control" name="donor_name" required></div>
+  <div class="col-md-1 d-flex align-items-end"><button class="btn btn-success">List</button></div>
+</form>
+<h3 class="mt-4">Listings</h3>
+{% for d in rows %}
+<div class="panel mb-3">
+  <div class="d-flex justify-content-between flex-wrap"><h5>{{ d.food_name }} · {{ d.quantity }} portions</h5><span class="badge text-bg-secondary">{{ d.status }}</span></div>
+  <p class="mb-1">Donor: {{ d.donor_name }} · Deadline: {{ d.deadline }}</p>
+  {% if d.ngo_name %}<p class="mb-0">NGO request: {{ d.ngo_name }}</p>{% elif d.status == 'Available' %}
+  <form method="post" action="{{ url_for('claim', donation_id=d.id) }}" class="d-flex gap-2"><input class="form-control" name="ngo_name" placeholder="NGO name" required><button class="btn btn-outline-success">Request collection</button></form>
+  {% endif %}
+</div>
+{% else %}<p>No surplus listings yet.</p>{% endfor %}
+{% endblock %}

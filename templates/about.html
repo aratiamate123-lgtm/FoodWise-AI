@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}About | FoodWise AI{% endblock %}
+{% block content %}
+<h1>About FoodWise AI</h1>
+<p>FoodWise AI is a learning prototype designed to help food providers estimate demand, record leftovers and coordinate surplus-food redistribution.</p>
+<h4>What it demonstrates</h4>
+<ul><li>Daily food record entry and leftover calculation.</li><li>A Random Forest demand prediction pipeline.</li><li>Surplus listings and NGO collection-request tracking.</li><li>A dashboard summarising recorded quantities.</li></ul>
+<p><strong>Scope:</strong> This local demo uses SQLite and synthetic training data. It is not a deployed production system, and it does not verify users, NGOs, collections or food safety.</p>
+{% endblock %}

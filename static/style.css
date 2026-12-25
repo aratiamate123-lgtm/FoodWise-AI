@@ -1,0 +1,7 @@
+body { background: #f5f8f5; color: #24352a; }
+.navbar .nav-link { color: rgba(255,255,255,.9); }
+.stat, .panel { background: white; border: 1px solid #e0e9e1; border-radius: 14px; padding: 18px; box-shadow: 0 3px 12px rgba(25,60,35,.05); }
+.stat small { color: #68796d; text-transform: uppercase; letter-spacing: .04em; }
+.stat h2 { color: #198754; margin: 8px 0 0; }
+h1 { font-weight: 700; }
+footer { font-size: .9rem; }

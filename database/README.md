@@ -1,0 +1,1 @@
+The starter MVP uses SQLite and creates foodwise.db automatically. A MySQL schema/migration can be added when the app is stable.

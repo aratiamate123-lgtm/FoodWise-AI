@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}Prediction History | FoodWise AI{% endblock %}
+
+{% block content %}
+
+<h1>Prediction History</h1>
+
+<div class="mb-3">
+    <a href="{{ url_for('export_predictions') }}"
+       class="btn btn-success">
+        Download Prediction History (CSV)
+    </a>
+</div>
+
+
+<p class="text-muted">View all your saved food demand predictions.</p>
+
+<div class="panel mt-4">
+
+    {% if predictions %}
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Food</th>
+                    <th>Weekday</th>
+                    <th>Previous Sales</th>
+                    <th>Predicted Demand</th>
+                    <th>Recommended Portions</th>
+                    <th>Potential Surplus</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in predictions %}
+                <tr>
+                    <td>{{ p.food_name }}</td>
+                    <td>{{ p.weekday }}</td>
+                    <td>{{ p.previous_sales }}</td>
+                    <td>{{ p.predicted_demand }}</td>
+                    <td>{{ p.recommended_portions }}</td>
+                    <td>{{ p.potential_surplus }}</td>
+                    <td>{{ p.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <p>No prediction history available yet.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
