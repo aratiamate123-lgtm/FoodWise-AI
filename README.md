@@ -24,7 +24,8 @@ It also allows users to record daily food activities, monitor analytics, and sha
 - HTML
 - CSS
 - JavaScript
-- Bootstrap (if used in the project)
+
+  
 
 **Backend**
 - Python
