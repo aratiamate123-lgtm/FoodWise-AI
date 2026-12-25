@@ -15,6 +15,7 @@ from werkzeug.security import generate_password_hash
 import csv
 from functools import wraps
 import io
+import os
 
 
 from flask import Response
@@ -62,8 +63,7 @@ def calculate_model_metrics():
     }
 
 app = Flask(__name__)
-app.secret_key = "foodwise-ai-development-secret-key" 
-
+app.secret_key = os.environ.get("SECRET_KEY", "local-development-key")
 def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
@@ -74,8 +74,7 @@ def login_required(f):
 
     return decorated_function
  # Change this in production for security
-app.secret_key = "change-this-secret-key-for-local-development"
-
+app.secret_key = os.environ.get("SECRET_KEY", "local-development-key")
 @app.before_request
 def setup():
     init_db()
