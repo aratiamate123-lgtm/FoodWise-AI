@@ -53,6 +53,15 @@ CREATE TABLE IF NOT EXISTS users (
     potential_surplus INTEGER,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
+
     """)
+        columns = db.execute("PRAGMA table_info(daily_records)").fetchall()
+
+    column_names = [column[1] for column in columns]
+
+    if "user_id" not in column_names:
+        db.execute("ALTER TABLE daily_records ADD COLUMN user_id INTEGER")
+
+
     db.commit()
     db.close()
